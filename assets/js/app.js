@@ -528,13 +528,13 @@
             if (move === 'up') {
                 return `<span class="move-up font-num text-xs">
                     <svg class="w-35 h-35" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 13V3m0 0L4 7m4-4l4 4" stroke-linecap="square"/></svg>
-                    UP
+                    <span class="move-label">UP</span>
                 </span>`;
             }
             if (move === 'down') {
                 return `<span class="move-down font-num text-xs">
                     <svg class="w-35 h-35" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3v10m0 0l-4-4m4 4l4-4" stroke-linecap="square"/></svg>
-                    DOWN
+                    <span class="move-label">DOWN</span>
                 </span>`;
             }
             return '<span class="font-num text-xs text-silver">—</span>';
