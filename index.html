@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>فانتازيا نامول | قراءتك للملعب بتتحول لنقاط</title>
+    <meta name="description" content="اختار تشكيلتك من اللعيبة قبل صافرة البداية، وتابع كل هدف وأسيست وتصدي حاسم في الملعب وهو بيتحول فوراً لنقاط حقيقية في فانتازيا نامول.">
+    <meta name="theme-color" content="#050708">
+
+    <!-- Open Graph / Social Sharing Preview -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="ar_EG">
+    <meta property="og:title" content="فانتازيا نامول | قراءتك للملعب بتتحول لنقاط">
+    <meta property="og:description" content="ساحة منافسة تكتيكية تجمع الأصدقاء في كل جولة — كوّن تشكيلتك، فعّل شارة الكابتن، وتصدر جدول الترتيب.">
+    <meta property="og:image" content="./assets/images/hero-stadium.jpg">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="فانتازيا نامول | قراءتك للملعب بتتحول لنقاط">
+    <meta name="twitter:description" content="ساحة منافسة تكتيكية تجمع الأصدقاء في كل جولة — حمّل نسخة الأندرويد وابدأ الجولة.">
+    <meta name="twitter:image" content="./assets/images/hero-stadium.jpg">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+
+    <!-- Google Fonts: Changa (Broadcast Headlines), IBM Plex Sans Arabic (Body), Oswald (Telemetry & Scores) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Changa:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+
+    <!-- Production Stylesheet -->
+    <link rel="stylesheet" href="./assets/css/styles.css">
+</head>
+<body>
+
+    <!-- Top Scroll Progress Hairline -->
+    <div id="scroll-progress" aria-hidden="true"></div>
+
+    <!-- Custom Broadcast Toast Container -->
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+    <!-- ========================================================= -->
+    <!-- MINIMAL GLASS-FREE BROADCAST NAVBAR                       -->
+    <!-- ========================================================= -->
+    <header class="site-header">
+        <div class="container-max header-inner">
+
+            <!-- Brand Monogram SVG + Wordmark -->
+            <a href="#hero" class="brand-link">
+                <svg viewBox="0 0 40 40" class="brand-logo" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M20 2L36 9V21.5C36 30.2 29.2 35.8 20 38.5C10.8 35.8 4 30.2 4 21.5V9L20 2Z" stroke="#B8FF2C" stroke-width="1.5"/>
+                    <path d="M13 13H27M13 13V27M13 20H24" stroke="#F2F3EE" stroke-width="1.75" stroke-linecap="square"/>
+                    <circle cx="27" cy="25" r="2.2" fill="#B8FF2C"/>
+                </svg>
+                <div class="brand-text">
+                    <span class="brand-title">فانتازيا نامول</span>
+                    <span class="brand-sub">FANTAZIA NAMOUL</span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="desktop-nav" aria-label="التنقل الرئيسي">
+                <a href="#philosophy">الفكرة</a>
+                <a href="#points-engine">محرك النقاط</a>
+                <a href="#tactical-pitch">التشكيلة</a>
+                <a href="#standings">المنافسة</a>
+                <a href="#app-preview">التطبيق</a>
+                <a href="#makers">صنّاع التجربة</a>
+                <a href="#download">التحميل</a>
+            </nav>
+
+            <!-- Action + Mobile Trigger -->
+            <div class="header-actions">
+                <a href="#download" class="btn-broadcast nav-cta">
+                    <span>حمّل للأندرويد</span>
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path d="M12 4v13m0 0l-5-5m5 5l5-5M5 20h14" stroke-linecap="square"/>
+                    </svg>
+                </a>
+
+                <button id="mobile-menu-toggle" type="button" aria-label="فتح القائمة" aria-expanded="false" aria-controls="mobile-drawer" class="mobile-menu-btn">
+                    <svg id="icon-open" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                        <path d="M3 7h18M3 12h18M3 17h18" stroke-linecap="square"/>
+                    </svg>
+                    <svg id="icon-close" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                        <path d="M5 5l14 14M19 5L5 19" stroke-linecap="square"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Drawer -->
+        <nav id="mobile-drawer" class="hidden mobile-drawer" aria-label="قائمة الجوال">
+            <div class="mobile-drawer-list">
+                <a href="#philosophy" class="mobile-link">01 / الفكرة</a>
+                <a href="#points-engine" class="mobile-link">02 / محرك النقاط</a>
+                <a href="#tactical-pitch" class="mobile-link">03 / التشكيلة</a>
+                <a href="#standings" class="mobile-link">04 / المنافسة</a>
+                <a href="#app-preview" class="mobile-link">05 / التطبيق</a>
+                <a href="#makers" class="mobile-link">06 / صنّاع التجربة</a>
+                <a href="#download" class="mobile-link mobile-link-cta">07 / حمّل للأندرويد</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- ========================================================= -->
+        <!-- HERO SECTION — 100VH FULL-BLEED CINEMATIC STADIUM         -->
+        <!-- ========================================================= -->
+        <section id="hero" class="hero-section">
+
+            <!-- Full-Bleed Stadium Backdrop with Ken Burns & Vignette -->
+            <div class="hero-backdrop">
+                <img src="./assets/images/hero-stadium.jpg"
+                     alt="ملعب كرة قدم ليلي تحت الأضواء الكاشفة - فانتازيا نامول"
+                     fetchpriority="high"
+                     class="hero-img ken-burns">
+                <div class="hero-vignette-v"></div>
+                <div class="hero-vignette-h"></div>
+            </div>
+
+            <!-- Hero Main Editorial Content -->
+            <div class="container-max hero-main">
+                <div class="hero-inner hero-loaded">
+
+                    <!-- Broadcast Telemetry Eyebrow -->
+                    <div class="eyebrow">
+                        <span class="eyebrow-dot"></span>
+                        <span>LIVE FANTASY ARENA</span>
+                        <span class="eyebrow-sep">/</span>
+                        <span class="eyebrow-ar">الموسم الجديد مفتوح الآن</span>
+                    </div>
+
+                    <!-- Oversized Kinetic Headline -->
+                    <h1 class="hero-title">
+                        <span class="mask-line"><span class="mask-inner">فانتازيا نامول —</span></span>
+                        <span class="mask-line"><span class="mask-inner delay-1 text-volt">قراءتك للملعب</span></span>
+                        <span class="mask-line"><span class="mask-inner delay-2">بتتحول لنقاط</span></span>
+                    </h1>
+
+                    <!-- Editorial Subhead -->
+                    <p class="hero-subhead">
+                        اختار تشكيلتك من اللعيبة قبل صافرة البداية، وتابع كل هدف، أسيست، وتصدي حاسم في الملعب وهو بيتحول فوراً لنقاط حقيقية بتجمعها عشان تتصدر الترتيب.
+                    </p>
+
+                    <!-- Primary & Secondary CTAs -->
+                    <div class="hero-ctas">
+                        <a href="#download" class="btn-broadcast hero-primary-btn">
+                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                                <path d="M5 10v7a2 2 0 002 2h10a2 2 0 002-2v-7H5zM7 10a5 5 0 0110 0M9 5.5L7.5 3M15 5.5L16.5 3" stroke-linecap="square"/>
+                            </svg>
+                            <span>تحميل نسخة الأندرويد</span>
+                        </a>
+
+                        <a href="#ios-waitlist" class="btn-outline-dark">
+                            <svg class="w-5 h-5 text-silver" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                                <path d="M16.5 19.5c-1.1 1.2-2.2 1-3.3.5-1.1-.5-2.1-.5-3.2 0-1.3.6-2.2.4-3.2-.8C4.6 16.5 4.8 11.2 7.8 10c1.2-.5 2.3.1 3.1.4.8.3 1.7.3 2.6-.1 1.1-.5 2.4-.8 3.6.1-1.9 1.1-2.2 3.8-.5 5.2-.5 1.4-1.2 2.8-2.1 3.9zM14.5 6.8c.2-1.4-.9-2.8-2.2-2.8-.2 1.4.9 2.8 2.2 2.8z" stroke-linejoin="round"/>
+                            </svg>
+                            <span class="font-display font-semibold text-base">نسخة Apple iOS — قريباً</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Broadcast Marquee Ticker (Seamless Twin-Track RTL) -->
+            <div class="marquee-wrap" aria-label="ملخص قواعد احتساب النقاط">
+                <div class="marquee-content">
+                    <div class="marquee-track">
+                        <span class="marquee-item"><span>هدف حاسم</span><span class="font-num text-volt">+5 PTS</span></span>
+                        <svg class="marquee-diamond" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M6 0L12 6L6 12L0 6Z"/></svg>
+                        <span class="marquee-item"><span>تمريرة مفتاحية وأسيست</span><span class="font-num text-volt">+3 PTS</span></span>
+                        <svg class="marquee-diamond" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M6 0L12 6L6 12L0 6Z"/></svg>
+                        <span class="marquee-item"><span>كلين شيت صلب</span><span class="font-num text-volt">+4 PTS</span></span>
+                        <svg class="marquee-diamond" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M6 0L12 6L6 12L0 6Z"/></svg>
+                        <span class="marquee-item"><span>مضاعفة شارة الكابتن</span><span class="font-num text-volt">×2</span></span>
+                        <svg class="marquee-diamond" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M6 0L12 6L6 12L0 6Z"/></svg>
+                        <span class="marquee-item"><span>تصدي حاسم</span><span class="font-num text-volt">+2 PTS</span></span>
+                        <svg class="marquee-diamond" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M6 0L12 6L6 12L0 6Z"/></svg>
+                    </div>
+                    <div class="marquee-track" aria-hidden="true">
+                        <span class="marquee-item"><span>هدف حاسم</span><span class="font-num text-volt">+5 PTS</span></span>
+                        <svg class="marquee-diamond" viewBox="0 0 12 12" fill="currentColor"><path d="M6 0L12 6L6 12L0 6Z"/></svg>
+                        <span class="marquee-item"><span>تمريرة مفتاحية وأسيست</span><span class="font-num text-volt">+3 PTS</span></span>
+                        <svg class="marquee-diamond" viewBox="0 0 12 12" fill="currentColor"><path d="M6 0L12 6L6 12L0 6Z"/></svg>
+                        <span class="marquee-item"><span>كلين شيت صلب</span><span class="font-num text-volt">+4 PTS</span></span>
+                        <svg class="marquee-diamond" viewBox="0 0 12 12" fill="currentColor"><path d="M6 0L12 6L6 12L0 6Z"/></svg>
+                        <span class="marquee-item"><span>مضاعفة شارة الكابتن</span><span class="font-num text-volt">×2</span></span>
+                        <svg class="marquee-diamond" viewBox="0 0 12 12" fill="currentColor"><path d="M6 0L12 6L6 12L0 6Z"/></svg>
+                        <span class="marquee-item"><span>تصدي حاسم</span><span class="font-num text-volt">+2 PTS</span></span>
+                        <svg class="marquee-diamond" viewBox="0 0 12 12" fill="currentColor"><path d="M6 0L12 6L6 12L0 6Z"/></svg>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SECTION 01 — 01 / فلسفة اللعبة (ASYMMETRIC EDITORIAL)      -->
+        <!-- ========================================================= -->
+        <section id="philosophy" class="section-block bg-obsidian">
+            <div class="container-max">
+
+                <!-- Section Index Header -->
+                <div class="section-header reveal">
+                    <div class="section-header-left">
+                        <span class="section-idx">01</span>
+                        <span class="section-slash">/</span>
+                        <span class="section-kicker">فلسفة اللعبة</span>
+                    </div>
+                    <span class="section-tag-en">MANIFESTO &amp; TACTICS</span>
+                </div>
+
+                <!-- Asymmetric Split -->
+                <div class="grid-12 items-start">
+
+                    <!-- Narrative & Monumental Hairline Stat Rows (7 cols) -->
+                    <div class="col-span-7 reveal">
+                        <h2 class="section-heading">
+                            الكورة مش بس فرجة —
+                            <span class="text-silver block mt-1">الكورة قرار، قراءة، وتوقيت.</span>
+                        </h2>
+
+                        <p class="section-lead mt-7">
+                            فانتازيا نامول اتولدت عشان تدي لكل متابع فاهم كورة ساحة منافسة نقية، سريعة، وحقيقية. مفيش تعقيد ولا زحمة؛ أنت بتبني تشكيلتك بعين المدرب، وبتراهن على اللعيبة اللي هتعمل الفارق في الملعب. كل تفصيلة في الماتش الحقيقي بتسمّع في رصيدك فوراً.
+                        </p>
+
+                        <!-- 3 Monumental Horizontal Typographic Stat Rows -->
+                        <div class="stat-rows">
+                            <div class="stat-row">
+                                <div>
+                                    <div class="stat-title">تشكيلة حرة وتكتيك مفتوح</div>
+                                    <div class="stat-desc">اختار نجومك في كل المراكز وبدّل خطتك قبل كل جولة</div>
+                                </div>
+                                <div class="stat-value text-volt">11</div>
+                            </div>
+
+                            <div class="stat-row">
+                                <div>
+                                    <div class="stat-title">تجميع فوري لإجمالي النقاط</div>
+                                    <div class="stat-desc">نقاط كل لعيب بتتجمع لحظياً في رصيدك الإجمالي</div>
+                                </div>
+                                <div class="stat-value text-alabaster">LIVE</div>
+                            </div>
+
+                            <div class="stat-row stat-row-last">
+                                <div>
+                                    <div class="stat-title">شارة الكابتن تصنع الفارق</div>
+                                    <div class="stat-desc">اختيارك للكابتن الصح يضاعف نقاطه ويقلب جدول الترتيب</div>
+                                </div>
+                                <div class="stat-value text-volt">×2</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Framed Editorial Visual with Parallax (5 cols) -->
+                    <div class="col-span-5 reveal">
+                        <div class="framed-visual">
+                            <div class="framed-meta">
+                                <span>TACTICAL BENCH // 01</span>
+                                <span class="text-volt">31.1325° N</span>
+                            </div>
+                            <div class="framed-img-box aspect-4-5">
+                                <img src="./assets/images/tactical-bench.jpg"
+                                     alt="تابلت تكتيكي على مقعد البدلاء في الملعب"
+                                     loading="lazy"
+                                     class="framed-img parallax-img">
+                            </div>
+                            <div class="framed-caption">
+                                <span>قراءة التشكيلة قبل صافرة البداية</span>
+                                <span class="font-num text-alabaster">GW — 2026</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SECTION 02 — 02 / محرك النقاط اللحظي (INTERACTIVE SCRUBBER)-->
+        <!-- ========================================================= -->
+        <section id="points-engine" class="section-block section-relative bg-obsidian">
+
+            <!-- Full-Bleed Dramatic Action Backdrop -->
+            <div class="section-bg-wrap">
+                <img src="./assets/images/points-action.jpg"
+                     alt="مهاجم يسدد كرة هوائية تحت المطر والأضواء الكاشفة"
+                     loading="lazy"
+                     class="section-bg-img opacity-35 parallax-img">
+                <div class="section-scrim-points"></div>
+            </div>
+
+            <div class="container-max section-inner">
+
+                <!-- Section Header -->
+                <div class="section-header reveal">
+                    <div class="section-header-left">
+                        <span class="section-idx">02</span>
+                        <span class="section-slash">/</span>
+                        <span class="section-kicker">محرك النقاط اللحظي</span>
+                    </div>
+                    <span class="section-tag-en">MATCH-MOMENT TELEMETRY</span>
+                </div>
+
+                <div class="grid-12 items-center">
+
+                    <!-- Timeline Scrubber Controls (7 cols) -->
+                    <div class="col-span-7 reveal">
+                        <h2 class="section-heading">كل لحظة في الماتش ليها تمن.</h2>
+                        <p class="section-lead">
+                            اختار أي دقيقة من شريط أحداث المباراة تحت وشوف محرك النقاط بيحسبلك إجمالي رصيد لعيبك إزاي في نفس اللحظة.
+                        </p>
+
+                        <!-- Broadcast Match Timeline List -->
+                        <div class="moment-list" id="moment-list">
+
+                            <button type="button" data-moment="m12" aria-pressed="true" class="moment-btn is-active">
+                                <div class="moment-btn-left">
+                                    <span class="moment-min">12'</span>
+                                    <div>
+                                        <div class="moment-title">هدف حاسم من داخل المنطقة</div>
+                                        <div class="moment-sub">تسجيل هدف مباشر للمهاجم</div>
+                                    </div>
+                                </div>
+                                <span class="moment-pts">+5</span>
+                            </button>
+
+                            <button type="button" data-moment="m39" aria-pressed="false" class="moment-btn">
+                                <div class="moment-btn-left">
+                                    <span class="moment-min">39'</span>
+                                    <div>
+                                        <div class="moment-title">تمريرة مفتاحية وأسيست</div>
+                                        <div class="moment-sub">صناعة هدف محقق لزميل في الفريق</div>
+                                    </div>
+                                </div>
+                                <span class="moment-pts">+3</span>
+                            </button>
+
+                            <button type="button" data-moment="m64" aria-pressed="false" class="moment-btn">
+                                <div class="moment-btn-left">
+                                    <span class="moment-min">64'</span>
+                                    <div>
+                                        <div class="moment-title">كلين شيت صلب</div>
+                                        <div class="moment-sub">الحفاظ على نظافة الشباك لأكثر من 60 دقيقة</div>
+                                    </div>
+                                </div>
+                                <span class="moment-pts">+4</span>
+                            </button>
+
+                            <button type="button" data-moment="m88" aria-pressed="false" class="moment-btn">
+                                <div class="moment-btn-left">
+                                    <span class="moment-min">88'</span>
+                                    <div>
+                                        <div class="moment-title">بونص رجل المباراة</div>
+                                        <div class="moment-sub">أعلى تقييم فني وأداء مؤثر في الجولة</div>
+                                    </div>
+                                </div>
+                                <span class="moment-pts">+3</span>
+                            </button>
+
+                            <button type="button" data-moment="cap" aria-pressed="false" class="moment-btn">
+                                <div class="moment-btn-left">
+                                    <span class="moment-min flex items-center" aria-hidden="true">
+                                        <svg class="w-6 h-6 text-volt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                                            <rect x="3" y="7" width="18" height="10" stroke-linecap="square"/>
+                                            <path d="M14 10h-3v4h3" stroke-linecap="square"/>
+                                        </svg>
+                                    </span>
+                                    <div>
+                                        <div class="moment-title">تفعيل شارة الكابتن</div>
+                                        <div class="moment-sub">مضاعفة إجمالي نقاط اللاعب في المباراة</div>
+                                    </div>
+                                </div>
+                                <span class="moment-pts text-volt">×2</span>
+                            </button>
+
+                        </div>
+                    </div>
+
+                    <!-- Broadcast HUD Telemetry Overlay (5 cols) -->
+                    <div class="col-span-5 reveal">
+                        <div class="hud-card">
+                            <div class="hud-top">
+                                <div class="flex items-center gap-25">
+                                    <svg class="w-4 h-4 text-volt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                                        <circle cx="12" cy="12" r="9"/>
+                                        <path d="M12 7v5l3 2" stroke-linecap="square"/>
+                                    </svg>
+                                    <span class="font-num text-xs tracking-20 text-silver uppercase">LIVE TELEMETRY HUD</span>
+                                </div>
+                                <span id="hud-minute" class="font-num text-sm font-bold text-volt">MIN 12'</span>
+                            </div>
+
+                            <!-- SVG Telemetry Ring + Animated Score -->
+                            <div class="hud-ring-wrap">
+                                <svg class="hud-ring-svg" viewBox="0 0 180 180" aria-hidden="true">
+                                    <circle cx="90" cy="90" r="78" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="4"/>
+                                    <circle id="hud-ring" class="telemetry-ring" cx="90" cy="90" r="78" fill="none" stroke="#B8FF2C" stroke-width="4" stroke-dasharray="490" stroke-dashoffset="360"/>
+                                </svg>
+                                <div class="hud-center">
+                                    <span class="font-num text-xs tracking-20 text-silver uppercase">TOTAL PTS</span>
+                                    <span id="hud-score" class="hud-score-val">7</span>
+                                    <span id="hud-delta" class="font-num text-sm text-volt mt-1">+5 GOAL</span>
+                                </div>
+                            </div>
+
+                            <!-- Exact Breakdown -->
+                            <div class="hud-breakdown">
+                                <div class="hud-row">
+                                    <span class="text-silver">الحالة الحالية</span>
+                                    <span id="hud-title" class="font-display font-bold text-alabaster">هدف حاسم من داخل المنطقة</span>
+                                </div>
+                                <div class="hud-row">
+                                    <span class="text-silver">تفاصيل الحسبة</span>
+                                    <span id="hud-formula" class="font-num text-alabaster">2 (BASE) + 5 (GOAL)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SECTION 03 — 03 / معمل التشكيلة التكتيكية (PITCH STUDIO)   -->
+        <!-- ========================================================= -->
+        <section id="tactical-pitch" class="section-block bg-slateDark">
+            <div class="container-max">
+
+                <!-- Section Header -->
+                <div class="section-header reveal">
+                    <div class="section-header-left">
+                        <span class="section-idx">03</span>
+                        <span class="section-slash">/</span>
+                        <span class="section-kicker">معمل التشكيلة التكتيكية</span>
+                    </div>
+                    <span class="section-tag-en">INTERACTIVE SQUAD LAB</span>
+                </div>
+
+                <div class="grid-12 items-stretch">
+
+                    <!-- Interactive Custom SVG Football Pitch (7 cols) -->
+                    <div class="col-span-7 pitch-card reveal">
+                        <div class="pitch-header">
+                            <div class="flex items-center gap-3">
+                                <svg class="w-5 h-5 text-volt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                                    <rect x="3" y="4" width="18" height="16"/>
+                                    <line x1="3" y1="12" x2="21" y2="12"/>
+                                    <circle cx="12" cy="12" r="2.5"/>
+                                </svg>
+                                <span class="font-display font-bold text-base text-alabaster">تشكيلة 1-2-2-2 التفاعلية</span>
+                            </div>
+                            <div class="flex items-baseline gap-2">
+                                <span class="text-xs text-silver">إجمالي التشكيلة:</span>
+                                <span id="pitch-total-pts" class="font-num font-bold text-3xl text-volt">68</span>
+                                <span class="font-num text-xs text-silver">PTS</span>
+                            </div>
+                        </div>
+
+                        <!-- Custom SVG Pitch with 7 Clickable Player Nodes -->
+                        <div>
+                            <svg id="squad-svg" viewBox="0 0 560 440" class="pitch-svg" xmlns="http://www.w3.org/2000/svg" role="region" aria-label="ملعب التشكيلة التفاعلي">
+                                <rect x="0" y="0" width="560" height="440" fill="#070B09"/>
+                                <rect x="20" y="20" width="520" height="400" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="1.2"/>
+                                <line x1="20" y1="220" x2="540" y2="220" stroke="rgba(255,255,255,0.14)" stroke-width="1.2"/>
+                                <circle cx="280" cy="220" r="56" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="1.2"/>
+                                <rect x="165" y="20" width="230" height="72" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="1.2"/>
+                                <rect x="165" y="348" width="230" height="72" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="1.2"/>
+
+                                <!-- Glowing SVG Passing Connectors -->
+                                <g stroke="#B8FF2C" stroke-opacity="0.32" stroke-width="1.2" class="pitch-pass">
+                                    <line x1="280" y1="372" x2="160" y2="288"/>
+                                    <line x1="280" y1="372" x2="400" y2="288"/>
+                                    <line x1="160" y1="288" x2="180" y2="188"/>
+                                    <line x1="400" y1="288" x2="380" y2="188"/>
+                                    <line x1="180" y1="188" x2="195" y2="88"/>
+                                    <line x1="380" y1="188" x2="365" y2="88"/>
+                                    <line x1="195" y1="88" x2="365" y2="88"/>
+                                </g>
+
+                                <!-- Dynamic Player Nodes Container (Populated by JS) -->
+                                <g id="pitch-nodes-layer"></g>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Tactical Inspector & Swap / Captaincy Controls (5 cols) -->
+                    <div class="col-span-5 inspector-card reveal">
+                        <div>
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="font-num text-xs tracking-20 text-volt uppercase">SELECTED PLAYER CONTROL</span>
+                                <button id="btn-reset-squad" type="button" class="btn-ghost-sm">إعادة ضبط</button>
+                            </div>
+                            <h3 class="font-display font-extrabold text-2xl text-alabaster mt-2">
+                                تحكم في تشكيلتك
+                            </h3>
+                            <p class="text-sm text-silver mt-2">
+                                اضغط على أي لاعب في الملعب عشان تنقل له شارة الكابتن (×2) أو تبدله بلاعب من دكة البدلاء وشوف إجمالي نقاطك بيتحدث فوراً في الملعب ومعاينة التطبيق.
+                            </p>
+
+                            <!-- Active Player Telemetry Box -->
+                            <div class="inspector-telemetry">
+                                <div>
+                                    <span id="sel-pos" class="font-num text-xs tracking-widest text-volt uppercase">FWD • مهاجم</span>
+                                    <div id="sel-name" class="font-display font-extrabold text-2xl text-alabaster mt-1">كريم المنصور</div>
+                                    <div id="sel-stat" class="text-xs text-silver mt-1">هدفين + بونص رجل المباراة</div>
+                                </div>
+                                <div class="text-left">
+                                    <div id="sel-pts" class="font-num font-bold text-4xl text-volt">24</div>
+                                    <div class="font-num text-10 text-silver uppercase">ROUND PTS</div>
+                                </div>
+                            </div>
+
+                            <!-- Action Buttons -->
+                            <div class="inspector-actions">
+                                <button id="btn-make-captain" type="button" class="btn-broadcast inspector-primary-btn">
+                                    <span>منح شارة الكابتن لهذا اللاعب (مضاعفة ×2)</span>
+                                    <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                        <rect x="3" y="7" width="18" height="10"/>
+                                        <path d="M14 10h-3v4h3"/>
+                                    </svg>
+                                </button>
+
+                                <button id="btn-swap-bench" type="button" class="btn-secondary">
+                                    <span id="swap-btn-label">تبديل مع دكة البدلاء</span>
+                                    <svg class="w-5 h-5 text-volt shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                                        <path d="M7 16V4m0 0L3 8m4-4l4 4M17 8v12m0 0l4-4m-4 4l-4-4" stroke-linecap="square"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Pitch Legend -->
+                        <div class="inspector-footer">
+                            <span class="inline-flex items-center gap-2">
+                                <span class="w-25 h-25 bg-volt-dot inline-block"></span>
+                                <span>الكابتن (×2 نقاط)</span>
+                            </span>
+                            <span class="font-num">7-A-SIDE PREVIEW</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SECTION 04 — 04 / المدرج والمنافسة (LEAGUES & RANK SHIFT)  -->
+        <!-- ========================================================= -->
+        <section id="standings" class="section-block section-relative bg-obsidian">
+
+            <!-- Full-Bleed Atmospheric Fans Backdrop -->
+            <div class="section-bg-wrap">
+                <img src="./assets/images/standings-fans.jpg"
+                     alt="جماهير كرة قدم تحتفل في المدرجات الليلية"
+                     loading="lazy"
+                     class="section-bg-img opacity-30 parallax-img">
+                <div class="section-scrim-standings"></div>
+            </div>
+
+            <div class="container-max section-inner">
+
+                <!-- Section Header + Round Toggle -->
+                <div class="standings-header reveal">
+                    <div>
+                        <div class="section-header-left mb-4">
+                            <span class="section-idx">04</span>
+                            <span class="section-slash">/</span>
+                            <span class="section-kicker">المدرج والمنافسة</span>
+                        </div>
+                        <h2 class="section-heading">جولة واحدة تقلب جدول الترتيب.</h2>
+                    </div>
+
+                    <!-- Interactive Gameweek Toggle -->
+                    <div class="gw-toggle" role="group" aria-label="اختيار الجولة">
+                        <button id="gw14-btn" type="button" aria-pressed="true" class="gw-btn is-active">
+                            الجولة 14
+                        </button>
+                        <button id="gw15-btn" type="button" aria-pressed="false" class="gw-btn">
+                            الجولة 15
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Pure Hairline Broadcast Standings Table -->
+                <div class="table-wrap reveal">
+                    <table class="standings-table">
+                        <thead>
+                            <tr>
+                                <th class="pr-4 w-20">RANK</th>
+                                <th>المدرب / الفريق</th>
+                                <th>نقاط الجولة</th>
+                                <th>الحركة</th>
+                                <th class="pl-4 text-left">الإجمالي</th>
+                            </tr>
+                        </thead>
+                        <tbody id="standings-body">
+                            <!-- Populated dynamically by JS -->
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SECTION 05 — 05 / تجربة التطبيق (INTERACTIVE PHONE)        -->
+        <!-- ========================================================= -->
+        <section id="app-preview" class="section-block bg-slateDark">
+            <div class="container-max">
+
+                <!-- Section Header -->
+                <div class="section-header reveal">
+                    <div class="section-header-left">
+                        <span class="section-idx">05</span>
+                        <span class="section-slash">/</span>
+                        <span class="section-kicker">تجربة التطبيق</span>
+                    </div>
+                    <span class="section-tag-en">MOBILE INTERFACE PREVIEW</span>
+                </div>
+
+                <div class="grid-12 items-center">
+
+                    <!-- Editorial Copy + Matte Football Visual (6 cols) -->
+                    <div class="col-span-6 space-y-8 reveal">
+                        <div>
+                            <h2 class="section-heading">
+                                مصمم للسرعة.
+                                <span class="text-volt block mt-1">كل معلومة في لمسة واحدة.</span>
+                            </h2>
+                            <p class="section-lead mt-5">
+                                جرّب التنقل داخل شاشة تطبيق فانتازيا نامول بنفسك من المعاينة التفاعلية — أي تعديل تعمله في معمل التشكيلة فوق بيسمّع فوراً جوه شاشة التطبيق.
+                            </p>
+                        </div>
+
+                        <!-- Editorial Visual Frame -->
+                        <div class="framed-visual max-w-lg">
+                            <div class="framed-img-box aspect-16-10">
+                                <img src="./assets/images/app-ball.jpg"
+                                     alt="كرة قدم سوداء مطفية بإضاءة ليمونية"
+                                     loading="lazy"
+                                     class="framed-img parallax-img">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Precision Ultra-Thin Smartphone Mockup with 3 Working Tabs (6 cols) -->
+                    <div class="col-span-6 phone-col reveal">
+                        <div class="phone-frame">
+
+                            <!-- Phone Top Status Bar -->
+                            <div class="phone-statusbar">
+                                <span>9:41</span>
+                                <div class="phone-notch"></div>
+                                <span class="text-volt">LIVE</span>
+                            </div>
+
+                            <!-- App Header Inside Phone -->
+                            <div class="phone-app-header">
+                                <div>
+                                    <div class="font-display font-bold text-base text-alabaster">فانتازيا نامول</div>
+                                    <div class="text-11 text-silver">الجولة 15 • جارية الآن</div>
+                                </div>
+                                <div class="text-left">
+                                    <div id="phone-gw-pts" class="font-num font-bold text-2xl text-volt leading-none">68</div>
+                                    <div class="font-num text-10 text-silver uppercase">GW PTS</div>
+                                </div>
+                            </div>
+
+                            <!-- 3 Working Interactive App Tabs -->
+                            <div class="phone-tabs" role="tablist" aria-label="شاشات التطبيق">
+                                <button type="button" data-app-tab="squad" aria-pressed="true" class="app-tab-btn is-active">تشكيلتي</button>
+                                <button type="button" data-app-tab="points" aria-pressed="false" class="app-tab-btn">نقاط الجولة</button>
+                                <button type="button" data-app-tab="rank" aria-pressed="false" class="app-tab-btn">الترتيب</button>
+                            </div>
+
+                            <!-- Phone Dynamic Screen Content -->
+                            <div id="phone-screen" class="phone-screen">
+                                <!-- Populated by JS -->
+                            </div>
+
+                            <!-- Bottom Home Indicator -->
+                            <div class="phone-home-bar-wrap">
+                                <div class="phone-home-bar"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SECTION 06 — 06 / صنّاع التجربة (THE MAKERS MONOLITH)      -->
+        <!-- ========================================================= -->
+        <section id="makers" class="section-block bg-obsidian">
+            <div class="container-max">
+
+                <!-- Section Header -->
+                <div class="section-header reveal">
+                    <div class="section-header-left">
+                        <span class="section-idx">06</span>
+                        <span class="section-slash">/</span>
+                        <span class="section-kicker">صنّاع التجربة</span>
+                    </div>
+                    <span class="section-tag-en">CREDITS &amp; ARCHITECTURE</span>
+                </div>
+
+                <!-- High-Contrast Editorial Typographic Monolith -->
+                <div class="makers-grid reveal">
+
+                    <!-- Founder & Concept Creator -->
+                    <div class="maker-col">
+                        <div class="flex items-center justify-between">
+                            <span class="font-num text-xs tracking-20 text-volt uppercase">FOUNDER &amp; CONCEPT CREATOR</span>
+                            <span class="font-num text-xs text-silver">01</span>
+                        </div>
+                        <div>
+                            <div class="text-sm text-silver font-medium mb-2">صاحب الفكرة</div>
+                            <h3 class="maker-name">محمد مجدي أوليفر</h3>
+                            <p class="text-silver text-base leading-relaxed mt-5 max-w-md">
+                                صاغ رؤية فانتازيا نامول ليحول شغف المتابعة اليومية لكرة القدم إلى منافسة تكتيكية حقيقية تجمع الأصدقاء في كل جولة.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Lead Developer & Architect -->
+                    <div class="maker-col">
+                        <div class="flex items-center justify-between">
+                            <span class="font-num text-xs tracking-20 text-volt uppercase">LEAD DEVELOPER &amp; ARCHITECT</span>
+                            <span class="font-num text-xs text-silver">02</span>
+                        </div>
+                        <div>
+                            <div class="text-sm text-silver font-medium mb-2">مطور المشروع</div>
+                            <h3 class="maker-name">إبراهيم خالد</h3>
+                            <p class="text-silver text-base leading-relaxed mt-5 max-w-md">
+                                بنى المنصة والتطبيق بهندسة سريعة وتجربة استخدام سلسة خالية من التعقيد، لضمان استجابة لحظية أثناء المباريات.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SECTION 07 — 07 / انزل الملعب دلوقتي (DOWNLOAD FINALE)     -->
+        <!-- ========================================================= -->
+        <section id="download" class="section-block section-relative bg-obsidian">
+
+            <!-- Full-Bleed Stadium Players Tunnel Backdrop -->
+            <div class="section-bg-wrap">
+                <img src="./assets/images/players-tunnel.jpg"
+                     alt="نفق اللاعبين المؤدي لأرض الملعب المضيئة"
+                     loading="lazy"
+                     class="section-bg-img opacity-40 parallax-img">
+                <div class="section-scrim-download"></div>
+            </div>
+
+            <div class="container-max section-inner">
+
+                <!-- Section Header -->
+                <div class="section-header reveal">
+                    <div class="section-header-left">
+                        <span class="section-idx">07</span>
+                        <span class="section-slash">/</span>
+                        <span class="section-kicker">انزل الملعب دلوقتي</span>
+                    </div>
+                    <span class="section-tag-en text-volt">OFFICIAL RELEASES</span>
+                </div>
+
+                <div class="pt-14 pb-8 reveal">
+                    <h2 class="section-heading max-w-3xl">
+                        تشكيلتك مستنياك.
+                        <span class="text-volt block mt-1">حمّل فانتازيا نامول وابدأ الجولة.</span>
+                    </h2>
+                </div>
+
+                <!-- Two Architectural Columns Separated by Hairline -->
+                <div class="download-grid reveal">
+
+                    <!-- ANDROID COLUMN (AVAILABLE NOW) -->
+                    <div class="download-col">
+                        <div>
+                            <div class="flex items-center justify-between">
+                                <span class="inline-flex items-center gap-2 text-xs font-num tracking-20 text-volt uppercase">
+                                    <span class="w-2 h-2 bg-volt-dot inline-block"></span>
+                                    AVAILABLE NOW
+                                </span>
+                                <span class="font-num text-xs text-silver">v1.0 APK • Android 8.0+</span>
+                            </div>
+
+                            <div class="flex items-center gap-4 mt-7">
+                                <svg class="w-9 h-9 text-volt shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                                    <path d="M5 10v7a2 2 0 002 2h10a2 2 0 002-2v-7H5zM7 10a5 5 0 0110 0M9 5.5L7.5 3M15 5.5L16.5 3" stroke-linecap="square"/>
+                                </svg>
+                                <div>
+                                    <h3 class="font-display font-extrabold text-2xl text-alabaster">نسخة الأندرويد (Android)</h3>
+                                    <p class="text-sm text-silver mt-1">متاحة للتحميل المباشر والتثبيت الفوري</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="space-y-35">
+                            <a href="#download-android-direct" id="dl-direct" class="btn-broadcast download-btn-primary">
+                                <span>تحميل مباشر — Android APK (v1.0)</span>
+                                <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                    <path d="M12 4v13m0 0l-5-5m5 5l5-5M5 20h14" stroke-linecap="square"/>
+                                </svg>
+                            </a>
+
+                            <a href="#download-android-mirror" id="dl-mirror" class="btn-secondary">
+                                <span>رابط تحميل بديل (Mirror Link)</span>
+                                <svg class="w-4 h-4 text-volt shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                                    <path d="M7 17L17 7M17 7H8M17 7v9" stroke-linecap="square"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- APPLE iOS COLUMN (COMING SOON) -->
+                    <div id="ios-waitlist" class="download-col">
+                        <div>
+                            <div class="flex items-center justify-between">
+                                <span class="font-num text-xs tracking-20 text-silver uppercase">COMING SOON</span>
+                                <span class="font-num text-xs text-silver">APP STORE</span>
+                            </div>
+
+                            <div class="flex items-center gap-4 mt-7">
+                                <svg class="w-9 h-9 text-silver shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                                    <path d="M16.5 19.5c-1.1 1.2-2.2 1-3.3.5-1.1-.5-2.1-.5-3.2 0-1.3.6-2.2.4-3.2-.8C4.6 16.5 4.8 11.2 7.8 10c1.2-.5 2.3.1 3.1.4.8.3 1.7.3 2.6-.1 1.1-.5 2.4-.8 3.6.1-1.9 1.1-2.2 3.8-.5 5.2-.5 1.4-1.2 2.8-2.1 3.9zM14.5 6.8c.2-1.4-.9-2.8-2.2-2.8-.2 1.4.9 2.8 2.2 2.8z" stroke-linejoin="round"/>
+                                </svg>
+                                <div>
+                                    <h3 class="font-display font-extrabold text-2xl text-alabaster">نسخة Apple iOS</h3>
+                                    <p class="text-sm text-silver mt-1">قريباً على App Store — Coming Soon</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Waitlist Email Form -->
+                        <form id="ios-form" class="space-y-3">
+                            <label for="ios-email" class="block text-xs text-silver">
+                                سجّل بريدك الإلكتروني لتصلك رسالة فور إطلاق نسخة الآيفون:
+                            </label>
+                            <div class="waitlist-row">
+                                <input id="ios-email" type="email" required placeholder="name@example.com" dir="ltr" class="waitlist-input">
+                                <button type="submit" class="waitlist-btn">إشعار الإطلاق</button>
+                            </div>
+                            <p id="ios-confirm" class="hidden text-xs text-volt font-medium pt-1"></p>
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ========================================================= -->
+    <!-- MINIMAL ARCHITECTURAL FOOTER                              -->
+    <!-- ========================================================= -->
+    <footer class="site-footer">
+        <div class="container-max footer-inner">
+            <div class="font-medium text-alabaster">
+                فانتازيا نامول — فكرة محمد مجدي أوليفر • تطوير إبراهيم خالد
+            </div>
+            <div class="font-num tracking-20 uppercase">
+                © <span id="footer-year">2026</span> FANTAZIA NAMOUL
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive Engine (Classic deferred scripts work on both file:// and GitHub Pages) -->
+    <script defer src="./assets/js/data.js"></script>
+    <script defer src="./assets/js/app.js"></script>
+</body>
+</html>
